@@ -6,7 +6,7 @@ In Pilotwings 64, there are no UVMS or UVMB files.  This means PW64's music sequ
 
 UVMB and UVSX files are structured exactly the same way and are just containers for common N64 **.CTL** and **.TBL** sound bank formats.  .CTL contains all the sound effects parameters like panning, reverb, volume, pitch, etc., while .TBL contains all the ADPCM-compressed sound data stored as one big wavetable.
 
-Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song sequence and their length in bytes.  
+Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song sequence and their length in bytes.  Luke with UVMS and UVMB, the SEQS header is not used in PW64; however, another header labeled as **S1** can be found in PW64, BAR, F-1 World Grand Prix, and presumably other PEI games like F-1 World Grand Prix II and Aero Fighters Assault.
 
 The music sequence data itself appears to match up with the Compressed MIDI File format described in the N64 Programming Manual (https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro19/index19.4.html).  It's very close to regular MIDI commands though there are differences that are listed below.
 
@@ -16,7 +16,7 @@ Offset |  Length  | Description
 -------|----------|-----------------------
 0x0000 | 0x4      | "`SEQS`" header
 0x0004 | 0x4      | Size of `SEQS` chunk (this does not include the header and size bytes)
-0x0008 | 0x2      | "`S1`" header
+0x0008 | 0x2      | "`S1`" header (starting offset for file lengths)
 0x000A | 0x2      | Total amount of sequences (`0x10` for BAR)
 0x000C | 0x4      | Relative address of first sequence (this size is also offset at 0x0008)
 0x0010 | 0x4      | Size of first sequence
@@ -43,7 +43,7 @@ It appears that running status is used; this means that if the next MIDI event i
 Offset |  Length  | Description           
 -------|----------|-----------------------
 0x0044 | 0x6      | `00 FF 51 xx xx xx` (Zero delta-time, "Set Tempo" Meta-Event)
-0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
+0x004A | 0x5      | `00 FF 2E 00 FF` (loop start marker)
 0x004F | 0x3      | `00 Cx yy`(Zero delta-time, Change Instrument - Midi Channel x, Instrument y)
 0x0052 | 0x4      | `00 90 3C 64` (Zero delta-time, Channel 0 Note On, Note 3C, Velocity 64)
 0x0056 | 0x2      | `83 5F` (is this the delta-time for the note off? If so then that means Note offs (`0x80`-`0x8F`) are not used)
