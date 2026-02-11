@@ -35,7 +35,7 @@ The following data was taken from the Main Menu music sequence (located at 0xCEF
 The file structure is very similar to MIDI.  A delta-time value is followed by an event byte that can be further expanded upon with additional bytes.  See this link for more info on MIDI: https://midimusic.github.io/tech/midispec.html
 Offset |  Length  | Description           
 -------|----------|-----------------------
-0x0044 | 0x6      | `00 FF 53 xx xx xx` (Zero delta-time, "Set Tempo" Meta-Event)
+0x0044 | 0x6      | `00 FF 51 xx xx xx` (Zero delta-time, "Set Tempo" Meta-Event)
 0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
 0x004F | 0x3      | `00 Cx yy`(Zero delta-time, Change Instrument - Midi Channel x, Instrument y)
 0x0052 | 0x4      | `00 90 3C 64` (Zero delta-time, Channel 0 Note On, Note 3C, Velocity 64)
