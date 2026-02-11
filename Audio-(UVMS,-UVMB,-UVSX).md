@@ -46,9 +46,9 @@ Offset |  Length  | Description
 0x004A | 0x5      | `00 FF 2E 00 FF` (loop start marker)
 0x004F | 0x3      | `00 Cx yy`(Zero delta-time, Change Instrument - Midi Channel x, Instrument y)
 0x0052 | 0x4      | `00 90 3C 64` (Zero delta-time, Channel 0 Note On, Note 3C, Velocity 64)
-0x0056 | 0x2      | `83 5F` (is this the delta-time for the note off? If so then that means Note offs (`0x80`-`0x8F`) are not used)
+0x0056 | 0x2      | `83 5F` There are no note offs, instead note ons are followed by a variable length number that specifies the number of ticks duration. As an example, a note on of middle C with a velocity of 80 and a duration of 240 ticks would be expressed by the following sequence of hex bytes: 0x90 0x3C 0x50 0x81 0x70. Note that when calculating the deltas between events, the duration is not taken into account. 
 0x0058 | 0x4      | `83 60 3C 64` (Delta-time, Note On but no `0x90` status byte due to running status, Note 3C, Velocity 64)
-0x005C | 0x2      | `83 5F` (assuming this is note off delta time)
+0x005C | 0x2      | `83 5F` (delta time for note duration)
 0x005E | 0x2      | `83 60` (delta time for next note on)
 0x0060 | 0x4      | `FE 00 0C 0C` (repeating meta-event - `0C 0C` = length/count?)
 
