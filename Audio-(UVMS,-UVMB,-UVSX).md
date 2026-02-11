@@ -2,11 +2,11 @@
 
 There are three different FORM filetypes that are related to audio, **UVMS** (music sequences), **UVMB** (music bank), and **UVSX** (sound effects bank).
 
-In Pilotwings, there are no UVMS or UVMB files.  This means PW64's music sequences are stored without a FORM header, which makes it slightly more difficult to immediately identify the data.
+In Pilotwings 64, there are no UVMS or UVMB files.  This means PW64's music sequences are stored without a FORM header, which makes it slightly more difficult to immediately identify the data.
 
 UVMB and UVSX files are structured exactly the same way and are just containers for common N64 **.CTL** and **.TBL** sound bank formats.  .CTL contains all the sound effects parameters like panning, reverb, volume, pitch, etc., while .TBL contains all the ADPCM-compressed sound data stored as one big wavetable.
 
-Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song and their length in bytes.  The music sequence data itself is very close to regular MIDI commands.
+Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song sequence and their length in bytes.  The music sequence data itself is very close to regular MIDI commands.
 
 ## UVMS File Structure
 
@@ -30,10 +30,13 @@ Offset |  Length  | Description
 
 ## MIDI Events
 
-The following data was taken from the Main Menu music sequence (located at 0xCEF046)
+The following data was taken from the Main Menu music sequence (located at 0xCEF046).  
+
+The file structure is very similar to MIDI.  A delta-time value is followed by an event byte that can be further expanded upon with additional bytes.  See this link for more info on MIDI: https://midimusic.github.io/tech/midispec.html
 
 Offset |  Length  | Description           
 -------|----------|-----------------------
 0x0044 | 0x6      | `00 FF 53 xx xx xx` ("Set Tempo" Meta-Event - exactly the same as MIDI Standard except for missing "03" byte)
 0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
 0x004F | 0x3      | `00 Cx yy`(Change Instrument - Midi Channel x, Instrument y)
+
