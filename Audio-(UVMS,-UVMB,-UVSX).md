@@ -33,12 +33,11 @@ Offset |  Length  | Description
 The following data was taken from the Main Menu music sequence (located at 0xCEF046).  
 
 The file structure is very similar to MIDI.  A delta-time value is followed by an event byte that can be further expanded upon with additional bytes.  See this link for more info on MIDI: https://midimusic.github.io/tech/midispec.html
-
 Offset |  Length  | Description           
 -------|----------|-----------------------
-0x0044 | 0x6      | `00 FF 53 xx xx xx` ("Set Tempo" Meta-Event - exactly the same as MIDI Standard except for missing "03" byte)
+0x0044 | 0x6      | `00 FF 53 xx xx xx` (Zero delta-time, "Set Tempo" Meta-Event)
 0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
-0x004F | 0x3      | `00 Cx yy`(Change Instrument - Midi Channel x, Instrument y)
+0x004F | 0x3      | `00 Cx yy`(Zero delta-time, Change Instrument - Midi Channel x, Instrument y)
 0x0052 | 0x4      | `00 90 3C 64` (Zero delta-time, Channel 0 Note On, Note 3C, Velocity 64)
 0x0056 | 0x2      | `83 5F` (is this the delta-time for the note off? If so then that means Note offs (`0x80`-`0x8F`) are not used)
 0x0058 | 0x4      | `83 60 3C 64` (Delta-time, Note On but no `0x90` status byte due to running status, Note 3C, Velocity 64)
@@ -46,4 +45,9 @@ Offset |  Length  | Description
 0x005E | 0x2      | `83 60` (delta time for next note on)
 0x0060 | 0x4      | `FE 00 0C 0C` (repeating meta-event - `0C 0C` = length/count?)
 
+It appears that running status is used; this means that if the next MIDI event is the same as the previous one, then the status byte can be omitted.
 
+## Differences with Standard MIDI
+
+* The set tempo MIDI meta event (`FF 51 03`) has been truncated to (`FF 51`) since it's assumed that the tempo value is always 3 bytes in length.
+* `FE` is listed as "active sense" for Standard MIDI, but here it's used instead for repeating previous MIDI events.
