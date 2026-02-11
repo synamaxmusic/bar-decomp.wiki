@@ -39,4 +39,11 @@ Offset |  Length  | Description
 0x0044 | 0x6      | `00 FF 53 xx xx xx` ("Set Tempo" Meta-Event - exactly the same as MIDI Standard except for missing "03" byte)
 0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
 0x004F | 0x3      | `00 Cx yy`(Change Instrument - Midi Channel x, Instrument y)
+0x0052 | 0x4      | `00 90 3C 64` (Zero delta-time, Channel 0 Note On, Note 3C, Velocity 64)
+0x0056 | 0x2      | `83 5F` (is this the delta-time for the note off? If so then that means Note offs (`0x80`-`0x8F`) are not used)
+0x0058 | 0x4      | `83 60 3C 64` (Delta-time, Note On but no `0x90` status byte due to running status, Note 3C, Velocity 64)
+0x005C | 0x2      | `83 5F` (assuming this is note off delta time)
+0x005E | 0x2      | `83 60` (delta time for next note on)
+0x0060 | 0x4      | `FE 00 0C 0C` (repeating meta-event - `0C 0C` = length/count?)
+
 
