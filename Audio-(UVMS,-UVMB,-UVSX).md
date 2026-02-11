@@ -51,3 +51,7 @@ It appears that running status is used; this means that if the next MIDI event i
 
 * The set tempo MIDI meta event (`FF 51 03`) has been truncated to (`FF 51`) since it's assumed that the tempo value is always 3 bytes in length.
 * `FE` is listed as "active sense" for Standard MIDI, but here it's used instead for repeating previous MIDI events.
+
+## Tools
+
+* SBC - https://github.com/matthewcpp/sbc (This can be used to compile all the music sequences together and generate a table of contents for SEQS)
