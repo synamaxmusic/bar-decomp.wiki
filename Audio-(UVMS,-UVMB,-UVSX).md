@@ -24,5 +24,16 @@ Offset |  Length  | Description
 
 Offset |  Length  | Description           
 -------|----------|-----------------------
-0x0000 | 0x4      |`00 00 00 44` (header size)
+0x0000 | 0x4      | `00 00 00 44` (header size)
+...    | ...      | Unknown
+0x0040 | 0x4      | `00 00 00 78` (this might be 120 ticks per quarter note)
 
+## MIDI Events
+
+The following data was taken from the Main Menu music sequence (located at 0xCEF046)
+
+Offset |  Length  | Description           
+-------|----------|-----------------------
+0x0044 | 0x6      | `00 FF 53 xx xx xx` ("Set Tempo" Meta-Event - exactly the same as MIDI Standard except for missing "03" byte)
+0x004A | 0x5      | `00 FF 2E 00 FF` (According to N64 MIDI Tool, this is a loop start marker)
+0x004F | 0x3      | `00 Cx yy`(Change Instrument - Midi Channel x, Instrument y)
