@@ -6,7 +6,9 @@ In Pilotwings 64, there are no UVMS or UVMB files.  This means PW64's music sequ
 
 UVMB and UVSX files are structured exactly the same way and are just containers for common N64 **.CTL** and **.TBL** sound bank formats.  .CTL contains all the sound effects parameters like panning, reverb, volume, pitch, etc., while .TBL contains all the ADPCM-compressed sound data stored as one big wavetable.
 
-Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song sequence and their length in bytes.  The music sequence data itself is very close to regular MIDI commands.
+Inside the UVMS file, there is another file system tag called **SEQS** that is followed by a table of contents which lists every relative address for each song sequence and their length in bytes.  
+
+The music sequence data itself appears to match up with the Compressed MIDI File format described in the N64 Programming Manual (https://ultra64.ca/files/documentation/online-manuals/man/pro-man/pro19/index19.4.html).  It's very close to regular MIDI commands though there are differences that are listed below.
 
 ## UVMS File Structure
 
@@ -20,19 +22,24 @@ Offset |  Length  | Description
 0x0010 | 0x4      | Size of first sequence
 ...    | ...      | Address/size entries for each sequence afterwards
 
-## Music Sequence File Structure
+## Music Sequence File Structure (*.CMF - Compressed MIDI File)
+
+Each music sequence starts off with a header that contains 16 track offsets and the time division value.  In BAR, only MIDI tracks 1 and 10 are used.  Track 10 is a percussion-only track that's used for drums and other percussive instruments.
 
 Offset |  Length  | Description           
 -------|----------|-----------------------
-0x0000 | 0x4      | `00 00 00 44` (header size)
-...    | ...      | Unknown
-0x0040 | 0x4      | `00 00 00 78` (this might be 120 ticks per quarter note)
+0x0000 | 0x04     | `00 00 00 44` (First MIDI channel offset)
+0x0004 | 0x3C     | Additional track offsets (if no track exists, then it's zero)
+0x0040 | 0x04     | `00 00 00 78` (120 ticks per quarter note)
 
 ## MIDI Events
 
 The following data was taken from the Main Menu music sequence (located at 0xCEF046).  
 
-The file structure is very similar to MIDI.  A delta-time value is followed by an event byte that can be further expanded upon with additional bytes.  See this link for more info on MIDI: https://midimusic.github.io/tech/midispec.html
+Again, the file structure is very similar to MIDI.  A variable delta-time value is followed by an event byte that can be further expanded upon with additional bytes.  See this link for more info on how MIDI works: https://midimusic.github.io/tech/midispec.html
+
+It appears that running status is used; this means that if the next MIDI event is the same as the previous one, then the status byte can be omitted.
+
 Offset |  Length  | Description           
 -------|----------|-----------------------
 0x0044 | 0x6      | `00 FF 51 xx xx xx` (Zero delta-time, "Set Tempo" Meta-Event)
@@ -45,9 +52,9 @@ Offset |  Length  | Description
 0x005E | 0x2      | `83 60` (delta time for next note on)
 0x0060 | 0x4      | `FE 00 0C 0C` (repeating meta-event - `0C 0C` = length/count?)
 
-It appears that running status is used; this means that if the next MIDI event is the same as the previous one, then the status byte can be omitted.
-
 ## Differences with Standard MIDI
+
+As mentioned previously, there are several differences with the sequence data that differs from Standard MIDI.  
 
 * The set tempo MIDI meta event (`FF 51 03`) has been truncated to (`FF 51`) since it's assumed that the tempo value is always 3 bytes in length.
 * `FE` is listed as "active sense" for Standard MIDI, but here it's used instead for repeating previous MIDI events.
