@@ -4,7 +4,9 @@ The following is a summary of how the Beetle Adventure Racing game engine works,
 
 BAR was co-developed by Paradigm Entertainment, Inc. (PEI) and Electronic Arts (EA).  Development on the game was [[first reported in magazines around April 1998|https://archive.org/details/vsixtyfour-issue-01-april-1998/page/n7/mode/2up?q=%22NEED+FOR+SPEED+64%22]] and was originally going to be an N64-exclusive entry in EA's Need for Speed franchise.  
 
-BAR uses an engine developed by Paradigm known as UltraVision.  This is the same engine used previously in other N64 games developed by Paradigm, starting with Pilotwings 64.  Aero Fighters Assault and F-1 World Grand Prix would be the next titles using UltraVision but F-1 World Grand Prix introduced an update to the file system that allows relocatable code overlays to be loaded into memory.  BAR became the next game to use this updated version of UltraVision. 
+BAR uses an engine developed by Paradigm known as UltraVision.  This is the same engine used previously in other N64 games developed by Paradigm, starting with Pilotwings 64.
+
+Aero Fighters Assault and F-1 World Grand Prix would be the next titles using UltraVision but F-1 World Grand Prix introduced an update to the file system that allows relocatable code overlays to be loaded into memory.  BAR became the next game to use this updated version of UltraVision. 
 
 ## UV Kernel
 
