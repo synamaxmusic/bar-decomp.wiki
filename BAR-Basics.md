@@ -16,8 +16,12 @@ That being said, F-1's code modules are unfortunately compressed due to a lack o
 
 ## FORM and Tags
 
-The game assets and modules are stored in a file system that we call `FORM`, named after the first four bytes of the header for every single file in the game.  Pilotwings 64 and Aero Fighters Assault don't use a file table to look up the hundreds of assets in the ROM, but this was changed with F-1 World Grand Prix.  
+The game assets and modules are stored in a file system that uses the FourCC header `FORM` for every single file in the game.  Pilotwings 64 and Aero Fighters Assault don't use a file table to look up the hundreds of assets in the ROM, but this was changed with F-1 World Grand Prix.  
 
-Each file has a "tag" assigned to it.  A majority of these tags start with "UV", followed by a two-letter suffix.  For example, `UVMO` stands for "**U**ltra**V**ision **Mo**dule" file.
+Bloodangel from the PW64-decomp team recognized that this file structure is an implementation of the [[Interchange File Format|https://en.wikipedia.org/wiki/Interchange_File_Format]].  IFF has formed (pun intended) the basis for many other file formats that are commonly used today like .WAV, .AVI, and .AIFF.  In an interesting coincidence, IFF was developed by BAR's publisher EA back in 1985.
 
-To make it easier to find assets, a table of contents is placed at the start of the file system that we refer to as `FORM0`.  This file table denotes the file's tag, along with the relative offset to the file's address.  To get the correct address for a file, simply add the address at the very end of `FORM0` (for the NTSC release, it's `0x25FD0`) with the offset of that file.
+Each file has a FourCC "tag" assigned to it.  A majority of these tags start with "UV", followed by a two-letter suffix.  For example, `UVMO` stands for "**U**ltra**V**ision **Mo**dule" file.  You can think of this as the file's extension.
+
+To make it easier to find assets, a table of contents is placed at the start of the file system that we refer to as `FORM0`.  This file table denotes the file's tag, along with the relative offset to the file's address.  To get the correct address for a file, simply add the address at the very end of `FORM0` (for the NTSC release, it's `0x25FD0`) with the offset of that file.  
+
+Confusingly, the font files and `FORM0` appear to use the same file tag `UVFT`.  So depending on where it's used `UVFT` can either mean "**U**ltra**V**ision **F**on**t**" or "**U**ltra**V**ision **F**ile **T**able".
