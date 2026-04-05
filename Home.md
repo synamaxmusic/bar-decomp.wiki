@@ -1,3 +1,3 @@
-Welcome to the bar-decomp wiki!
+## Welcome to the bar-decomp wiki!
 
-Some of this info is relevant to other games previously developed by Paradigm such as Pilotwings 64, F-1 World Grand Prix I and II, and Aero Fighters Assault.
+### If this is your first time here and want a quick breakdown of how Beetle Adventure Racing works, check out the [[BAR Basics]] article.
